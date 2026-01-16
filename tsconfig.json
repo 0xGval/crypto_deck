@@ -1,0 +1,24 @@
+{
+  "compilerOptions": {
+    // Target moderno per Electron
+    "target": "ES2020",
+    // Usa ESNext modules
+    "module": "ESNext",
+    // Abilita JSX per React
+    "jsx": "react-jsx",
+    // Strict mode per type safety
+    "strict": true,
+    // Risoluzione moduli bundler-style
+    "moduleResolution": "bundler",
+    // Permetti import di .json
+    "resolveJsonModule": true,
+    // Tratta ogni file come modulo
+    "isolatedModules": true,
+    // Non emettere JS (Vite lo fa)
+    "noEmit": true,
+    // Salta check librerie per velocità
+    "skipLibCheck": true
+  },
+  // Includi solo renderer (main.js non è TypeScript)
+  "include": ["src/renderer"]
+}

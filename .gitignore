@@ -1,0 +1,16 @@
+# Dipendenze
+node_modules/
+
+# Build output
+dist/
+release/
+
+# Electron store (config utente)
+config/
+
+# Log
+*.log
+
+# OS
+.DS_Store
+Thumbs.db

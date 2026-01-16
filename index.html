@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- Viewport per responsive design -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- CSP per sicurezza - permette solo risorse locali e Vite dev server -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline';" />
+    <title>CryptoDeck</title>
+  </head>
+  <body>
+    <!-- Root React mount point -->
+    <div id="root"></div>
+    <!-- Entry point TypeScript/React -->
+    <script type="module" src="/src/renderer/main.tsx"></script>
+  </body>
+</html>

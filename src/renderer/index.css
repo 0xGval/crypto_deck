@@ -1,0 +1,19 @@
+/* index.css - Stili globali */
+/* Importa le utilities Tailwind */
+
+/* Layer base Tailwind */
+@tailwind base;
+/* Componenti Tailwind */
+@tailwind components;
+/* Utilities Tailwind */
+@tailwind utilities;
+
+/* Reset base per Electron */
+body {
+  /* Rimuovi margini di default */
+  margin: 0;
+  /* Previeni scrollbar */
+  overflow: hidden;
+  /* Font di sistema */
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
