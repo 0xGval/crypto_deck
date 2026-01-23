@@ -241,6 +241,28 @@ ipcMain.handle('exit-edit-mode', () => {
   return { success: true };
 });
 
+// Hide/Show views for dropdowns
+ipcMain.handle('hide-views', () => {
+  views.forEach((view, id) => {
+    if (!cachedBounds.has(id)) {
+      cachedBounds.set(id, view.getBounds());
+    }
+    view.setBounds({ x: -10000, y: -10000, width: 1, height: 1 });
+  });
+  return { success: true };
+});
+
+ipcMain.handle('show-views', () => {
+  views.forEach((view, id) => {
+    const cached = cachedBounds.get(id);
+    if (cached && view.getBounds().x < 0) {
+      view.setBounds(cached);
+    }
+  });
+  cachedBounds.clear();
+  return { success: true };
+});
+
 ipcMain.handle('apply-layout', (event, { layouts, toolbarHeight }) => {
   if (typeof toolbarHeight === 'number') {
     currentToolbarHeight = toolbarHeight;

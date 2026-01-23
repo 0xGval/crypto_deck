@@ -23,6 +23,8 @@ declare global {
       applyLayout: (layouts: LayoutPanel[], toolbarHeight: number) => Promise<{ success: boolean }>;
       getLayout: () => Promise<{ layouts: LayoutPanel[]; version: number }>;
       setToolbarHeight: (height: number) => Promise<{ success: boolean }>;
+      hideViews: () => Promise<{ success: boolean }>;
+      showViews: () => Promise<{ success: boolean }>;
     };
   }
 }

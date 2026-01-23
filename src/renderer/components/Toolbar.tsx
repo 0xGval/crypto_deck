@@ -48,11 +48,28 @@ function Toolbar({ channels, onAddChannel, onRemoveChannel, onEditLayout, onTogg
     function handleClickOutside(event: MouseEvent) {
       if (presetsRef.current && !presetsRef.current.contains(event.target as Node)) {
         setShowPresets(false);
+        window.electronAPI.showViews();
       }
     }
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
+
+  const togglePresets = async () => {
+    if (!showPresets) {
+      await window.electronAPI.hideViews();
+      setShowPresets(true);
+    } else {
+      setShowPresets(false);
+      await window.electronAPI.showViews();
+    }
+  };
+
+  const handlePresetSelect = async (presetId: string) => {
+    setShowPresets(false);
+    await window.electronAPI.showViews();
+    onApplyPreset(presetId);
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -108,7 +125,7 @@ function Toolbar({ channels, onAddChannel, onRemoveChannel, onEditLayout, onTogg
       {/* Layout Presets Dropdown */}
       <div className="relative shrink-0" ref={presetsRef}>
         <button
-          onClick={() => setShowPresets(!showPresets)}
+          onClick={togglePresets}
           disabled={!canEdit}
           className={`px-3 py-1 rounded text-sm font-medium transition-colors ${
             canEdit
@@ -133,10 +150,7 @@ function Toolbar({ channels, onAddChannel, onRemoveChannel, onEditLayout, onTogg
             {LAYOUT_PRESETS.map((preset) => (
               <button
                 key={preset.id}
-                onClick={() => {
-                  onApplyPreset(preset.id);
-                  setShowPresets(false);
-                }}
+                onClick={() => handlePresetSelect(preset.id)}
                 className="w-full px-3 py-2 text-left hover:bg-gray-700 first:rounded-t-lg last:rounded-b-lg transition-colors"
               >
                 <div className="flex items-center gap-2">

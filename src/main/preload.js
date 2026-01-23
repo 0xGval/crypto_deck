@@ -17,6 +17,10 @@ contextBridge.exposeInMainWorld('electronAPI', {
   applyLayout: (layouts, toolbarHeight) => ipcRenderer.invoke('apply-layout', { layouts, toolbarHeight }),
   getLayout: () => ipcRenderer.invoke('get-layout'),
 
+  // View visibility (for dropdowns)
+  hideViews: () => ipcRenderer.invoke('hide-views'),
+  showViews: () => ipcRenderer.invoke('show-views'),
+
   // Toolbar
   setToolbarHeight: (height) => ipcRenderer.invoke('set-toolbar-height', height)
 });
