@@ -1,8 +1,14 @@
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { Channel } from '../types';
 import { getPlatformFromUrl } from '../utils/grid';
-import { PLATFORM_ICONS } from '../constants/grid';
+import { PLATFORM_ICONS, LAYOUT_PRESETS } from '../constants/grid';
 import type { Platform } from '../types/layout';
+
+const QUICK_ADD_PLATFORMS = [
+  { platform: 'discord' as Platform, url: 'https://discord.com/channels/@me', label: 'Discord', color: 'bg-indigo-600 hover:bg-indigo-700' },
+  { platform: 'telegram' as Platform, url: 'https://web.telegram.org/', label: 'Telegram', color: 'bg-sky-600 hover:bg-sky-700' },
+  { platform: 'twitter' as Platform, url: 'https://x.com/home', label: 'X', color: 'bg-blue-600 hover:bg-blue-700' },
+];
 
 interface ToolbarProps {
   channels: Channel[];
@@ -10,6 +16,7 @@ interface ToolbarProps {
   onRemoveChannel: (id: string) => void;
   onEditLayout: () => void;
   onToggleToolbar: () => void;
+  onApplyPreset: (presetId: string) => void;
   canEdit: boolean;
 }
 
@@ -32,8 +39,20 @@ function getChannelLabel(url: string): string {
   }
 }
 
-function Toolbar({ channels, onAddChannel, onRemoveChannel, onEditLayout, onToggleToolbar, canEdit }: ToolbarProps) {
+function Toolbar({ channels, onAddChannel, onRemoveChannel, onEditLayout, onToggleToolbar, onApplyPreset, canEdit }: ToolbarProps) {
   const [url, setUrl] = useState('');
+  const [showPresets, setShowPresets] = useState(false);
+  const presetsRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (presetsRef.current && !presetsRef.current.contains(event.target as Node)) {
+        setShowPresets(false);
+      }
+    }
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -85,6 +104,67 @@ function Toolbar({ channels, onAddChannel, onRemoveChannel, onEditLayout, onTogg
           Layout
         </span>
       </button>
+
+      {/* Layout Presets Dropdown */}
+      <div className="relative shrink-0" ref={presetsRef}>
+        <button
+          onClick={() => setShowPresets(!showPresets)}
+          disabled={!canEdit}
+          className={`px-3 py-1 rounded text-sm font-medium transition-colors ${
+            canEdit
+              ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
+              : 'bg-gray-800 text-gray-600 cursor-not-allowed'
+          }`}
+          title={canEdit ? 'Preset layout' : 'Aggiungi canali per usare i preset'}
+        >
+          <span className="flex items-center gap-1">
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+            </svg>
+            Preset
+            <svg className={`w-3 h-3 transition-transform ${showPresets ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+            </svg>
+          </span>
+        </button>
+
+        {showPresets && canEdit && (
+          <div className="absolute top-full left-0 mt-1 bg-gray-800 border border-gray-700 rounded-lg shadow-xl z-50 min-w-48">
+            {LAYOUT_PRESETS.map((preset) => (
+              <button
+                key={preset.id}
+                onClick={() => {
+                  onApplyPreset(preset.id);
+                  setShowPresets(false);
+                }}
+                className="w-full px-3 py-2 text-left hover:bg-gray-700 first:rounded-t-lg last:rounded-b-lg transition-colors"
+              >
+                <div className="flex items-center gap-2">
+                  <span className="text-lg">{preset.icon}</span>
+                  <div>
+                    <div className="text-white text-sm font-medium">{preset.name}</div>
+                    <div className="text-gray-400 text-xs">{preset.description}</div>
+                  </div>
+                </div>
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* Quick Add Buttons */}
+      <div className="flex gap-1 shrink-0 border-l border-gray-700 pl-3">
+        {QUICK_ADD_PLATFORMS.map(({ platform, url: platformUrl, label, color }) => (
+          <button
+            key={platform}
+            onClick={() => onAddChannel(platformUrl)}
+            className={`${color} text-white text-xs px-2 py-1 rounded font-medium transition-colors`}
+            title={`Aggiungi ${label}`}
+          >
+            + {label}
+          </button>
+        ))}
+      </div>
 
       {/* Form per aggiungere canale */}
       <form onSubmit={handleSubmit} className="flex gap-2 ml-auto shrink-0">

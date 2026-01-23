@@ -4,7 +4,7 @@ import EditModeOverlay from './components/EditModeOverlay';
 import { Channel } from './types';
 import { LayoutPanel } from './types/layout';
 import { useEditMode } from './hooks/useEditMode';
-import { GRID_CONFIG } from './constants/grid';
+import { GRID_CONFIG, LAYOUT_PRESETS } from './constants/grid';
 import { createDefaultLayout, calculateRowCount } from './utils/grid';
 
 const TOOLBAR_HEIGHT = 48;
@@ -190,6 +190,21 @@ function App(): JSX.Element {
     }
   }
 
+  async function handleApplyPreset(presetId: string): Promise<void> {
+    const preset = LAYOUT_PRESETS.find(p => p.id === presetId);
+    if (!preset || panels.length === 0) return;
+
+    const newGridPositions = preset.getGridPositions(panels.length);
+    const newPanels = panels.map((panel, index) => ({
+      ...panel,
+      grid: newGridPositions[index] || panel.grid,
+    }));
+
+    setPanels(newPanels);
+    setRowCount(calculateRowCount(newPanels));
+    await applyLayoutToBrowserViews(newPanels, currentToolbarHeight);
+  }
+
   if (isEditMode) {
     return (
       <EditModeOverlay
@@ -211,6 +226,7 @@ function App(): JSX.Element {
           onRemoveChannel={handleRemoveChannel}
           onEditLayout={handleEnterEditMode}
           onToggleToolbar={handleToggleToolbar}
+          onApplyPreset={handleApplyPreset}
           canEdit={panels.length > 0}
         />
       )}

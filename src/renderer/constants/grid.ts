@@ -1,4 +1,4 @@
-import type { Platform } from '../types/layout';
+import type { Platform, GridPosition } from '../types/layout';
 
 export const GRID_CONFIG = {
   COLUMNS: 12,
@@ -39,3 +39,80 @@ export const PLATFORM_ICONS: Record<Platform, string> = {
   twitter: 'Twitter/X',
   other: 'Web',
 };
+
+export interface LayoutPreset {
+  id: string;
+  name: string;
+  icon: string;
+  description: string;
+  getGridPositions: (panelCount: number) => GridPosition[];
+}
+
+export const LAYOUT_PRESETS: LayoutPreset[] = [
+  {
+    id: 'equal-columns',
+    name: 'Colonne uguali',
+    icon: '▥',
+    description: 'Divide lo spazio in colonne uguali',
+    getGridPositions: (count) => {
+      const colSpan = Math.max(2, Math.floor(12 / count));
+      return Array.from({ length: count }, (_, i) => ({
+        col: (i * colSpan) % 12,
+        row: Math.floor((i * colSpan) / 12),
+        colSpan: Math.min(colSpan, 12 - ((i * colSpan) % 12)),
+        rowSpan: 1,
+      }));
+    },
+  },
+  {
+    id: 'grid-2x2',
+    name: 'Griglia 2x2',
+    icon: '⊞',
+    description: '4 pannelli in griglia 2x2',
+    getGridPositions: (count) => {
+      const positions: GridPosition[] = [
+        { col: 0, row: 0, colSpan: 6, rowSpan: 1 },
+        { col: 6, row: 0, colSpan: 6, rowSpan: 1 },
+        { col: 0, row: 1, colSpan: 6, rowSpan: 1 },
+        { col: 6, row: 1, colSpan: 6, rowSpan: 1 },
+      ];
+      return positions.slice(0, count);
+    },
+  },
+  {
+    id: 'main-sidebar',
+    name: 'Principale + Sidebar',
+    icon: '◧',
+    description: 'Un pannello grande a sinistra, altri a destra',
+    getGridPositions: (count) => {
+      if (count === 1) return [{ col: 0, row: 0, colSpan: 12, rowSpan: 2 }];
+      const sidebarCount = count - 1;
+      const positions: GridPosition[] = [
+        { col: 0, row: 0, colSpan: 8, rowSpan: 2 },
+      ];
+      for (let i = 0; i < sidebarCount; i++) {
+        positions.push({
+          col: 8,
+          row: i,
+          colSpan: 4,
+          rowSpan: 1,
+        });
+      }
+      return positions;
+    },
+  },
+  {
+    id: 'stacked',
+    name: 'Impilati',
+    icon: '▤',
+    description: 'Pannelli impilati verticalmente',
+    getGridPositions: (count) => {
+      return Array.from({ length: count }, (_, i) => ({
+        col: 0,
+        row: i,
+        colSpan: 12,
+        rowSpan: 1,
+      }));
+    },
+  },
+];
