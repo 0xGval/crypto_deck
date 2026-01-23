@@ -95,7 +95,7 @@ function Toolbar({ channels, onAddChannel, onRemoveChannel, onEditLayout, onTogg
             <button
               onClick={() => onRemoveChannel(channel.id)}
               className="ml-1 opacity-60 hover:opacity-100 hover:text-red-300 font-bold"
-              title="Rimuovi canale"
+              title="Remove channel"
             >
               ×
             </button>
@@ -112,7 +112,7 @@ function Toolbar({ channels, onAddChannel, onRemoveChannel, onEditLayout, onTogg
             ? 'bg-gray-700 hover:bg-gray-600 text-white'
             : 'bg-gray-800 text-gray-600 cursor-not-allowed'
         }`}
-        title={canEdit ? 'Modifica layout' : 'Aggiungi canali per modificare il layout'}
+        title={canEdit ? 'Edit layout' : 'Add channels to edit layout'}
       >
         <span className="flex items-center gap-1">
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -132,7 +132,7 @@ function Toolbar({ channels, onAddChannel, onRemoveChannel, onEditLayout, onTogg
               ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
               : 'bg-gray-800 text-gray-600 cursor-not-allowed'
           }`}
-          title={canEdit ? 'Preset layout' : 'Aggiungi canali per usare i preset'}
+          title={canEdit ? 'Layout presets' : 'Add channels to use presets'}
         >
           <span className="flex items-center gap-1">
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -173,7 +173,7 @@ function Toolbar({ channels, onAddChannel, onRemoveChannel, onEditLayout, onTogg
             key={platform}
             onClick={() => onAddChannel(platformUrl)}
             className={`${color} text-white text-xs px-2 py-1 rounded font-medium transition-colors`}
-            title={`Aggiungi ${label}`}
+            title={`Add ${label}`}
           >
             + {label}
           </button>
@@ -186,7 +186,7 @@ function Toolbar({ channels, onAddChannel, onRemoveChannel, onEditLayout, onTogg
           type="url"
           value={url}
           onChange={(e) => setUrl(e.target.value)}
-          placeholder="Incolla URL..."
+          placeholder="Paste URL..."
           className="w-48 bg-gray-700 text-white px-3 py-1 rounded text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
         />
         <button
@@ -201,7 +201,7 @@ function Toolbar({ channels, onAddChannel, onRemoveChannel, onEditLayout, onTogg
       <button
         onClick={onToggleToolbar}
         className="shrink-0 p-1.5 rounded text-gray-400 hover:text-white hover:bg-gray-700 transition-colors"
-        title="Nascondi toolbar"
+        title="Hide toolbar"
       >
         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 15l7-7 7 7" />

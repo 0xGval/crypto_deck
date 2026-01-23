@@ -237,7 +237,7 @@ function App(): JSX.Element {
         <button
           onClick={handleToggleToolbar}
           className="absolute top-2 left-2 z-50 bg-gray-800/80 hover:bg-gray-700 text-white p-2 rounded-lg shadow-lg transition-all opacity-30 hover:opacity-100"
-          title="Mostra toolbar (Tab)"
+          title="Show toolbar (Tab)"
         >
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
@@ -250,8 +250,8 @@ function App(): JSX.Element {
           <div className="flex items-center justify-center h-full text-gray-500">
             <div className="text-center">
               <div className="text-6xl mb-4">📺</div>
-              <p className="text-lg">Nessun canale</p>
-              <p className="text-sm mt-2">Incolla un URL nella toolbar per iniziare</p>
+              <p className="text-lg">No channels</p>
+              <p className="text-sm mt-2">Paste a URL in the toolbar to get started</p>
             </div>
           </div>
         )}

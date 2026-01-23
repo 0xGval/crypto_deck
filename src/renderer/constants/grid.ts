@@ -51,9 +51,9 @@ export interface LayoutPreset {
 export const LAYOUT_PRESETS: LayoutPreset[] = [
   {
     id: 'equal-columns',
-    name: 'Colonne uguali',
+    name: 'Equal Columns',
     icon: '▥',
-    description: 'Divide lo spazio in colonne uguali',
+    description: 'Divide space into equal columns',
     getGridPositions: (count) => {
       const colSpan = Math.max(2, Math.floor(12 / count));
       return Array.from({ length: count }, (_, i) => ({
@@ -66,9 +66,9 @@ export const LAYOUT_PRESETS: LayoutPreset[] = [
   },
   {
     id: 'grid-2x2',
-    name: 'Griglia 2x2',
+    name: '2x2 Grid',
     icon: '⊞',
-    description: '4 pannelli in griglia 2x2',
+    description: '4 panels in a 2x2 grid',
     getGridPositions: (count) => {
       const positions: GridPosition[] = [
         { col: 0, row: 0, colSpan: 6, rowSpan: 1 },
@@ -81,9 +81,9 @@ export const LAYOUT_PRESETS: LayoutPreset[] = [
   },
   {
     id: 'main-sidebar',
-    name: 'Principale + Sidebar',
+    name: 'Main + Sidebar',
     icon: '◧',
-    description: 'Un pannello grande a sinistra, altri a destra',
+    description: 'Large panel on left, others on right',
     getGridPositions: (count) => {
       if (count === 1) return [{ col: 0, row: 0, colSpan: 12, rowSpan: 2 }];
       const sidebarCount = count - 1;
@@ -103,9 +103,9 @@ export const LAYOUT_PRESETS: LayoutPreset[] = [
   },
   {
     id: 'stacked',
-    name: 'Impilati',
+    name: 'Stacked',
     icon: '▤',
-    description: 'Pannelli impilati verticalmente',
+    description: 'Panels stacked vertically',
     getGridPositions: (count) => {
       return Array.from({ length: count }, (_, i) => ({
         col: 0,
