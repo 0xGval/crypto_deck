@@ -314,6 +314,23 @@ ipcMain.handle('set-toolbar-height', (event, height) => {
   return { success: true };
 });
 
+// Refresh channels
+ipcMain.handle('refresh-channel', (event, id) => {
+  const view = views.get(id);
+  if (view) {
+    view.webContents.reload();
+    return { success: true };
+  }
+  return { success: false, error: 'Channel not found' };
+});
+
+ipcMain.handle('refresh-all-channels', () => {
+  views.forEach((view) => {
+    view.webContents.reload();
+  });
+  return { success: true };
+});
+
 // App Lifecycle
 
 app.whenReady().then(createMainWindow);

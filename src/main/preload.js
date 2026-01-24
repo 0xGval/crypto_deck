@@ -22,5 +22,9 @@ contextBridge.exposeInMainWorld('electronAPI', {
   showViews: () => ipcRenderer.invoke('show-views'),
 
   // Toolbar
-  setToolbarHeight: (height) => ipcRenderer.invoke('set-toolbar-height', height)
+  setToolbarHeight: (height) => ipcRenderer.invoke('set-toolbar-height', height),
+
+  // Refresh
+  refreshChannel: (id) => ipcRenderer.invoke('refresh-channel', id),
+  refreshAllChannels: () => ipcRenderer.invoke('refresh-all-channels')
 });

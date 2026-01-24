@@ -25,6 +25,8 @@ declare global {
       setToolbarHeight: (height: number) => Promise<{ success: boolean }>;
       hideViews: () => Promise<{ success: boolean }>;
       showViews: () => Promise<{ success: boolean }>;
+      refreshChannel: (id: string) => Promise<{ success: boolean }>;
+      refreshAllChannels: () => Promise<{ success: boolean }>;
     };
   }
 }
@@ -170,6 +172,14 @@ function App(): JSX.Element {
     }
   }
 
+  async function handleRefreshChannel(id: string): Promise<void> {
+    await window.electronAPI.refreshChannel(id);
+  }
+
+  async function handleRefreshAll(): Promise<void> {
+    await window.electronAPI.refreshAllChannels();
+  }
+
   async function handleEnterEditMode(): Promise<void> {
     await enterEditMode(panels);
   }
@@ -226,6 +236,8 @@ function App(): JSX.Element {
           channels={panels.map(p => ({ id: p.id, url: p.url, bounds: { x: 0, y: 0, width: 0, height: 0 } }))}
           onAddChannel={handleAddChannel}
           onRemoveChannel={handleRemoveChannel}
+          onRefreshChannel={handleRefreshChannel}
+          onRefreshAll={handleRefreshAll}
           onEditLayout={handleEnterEditMode}
           onToggleToolbar={handleToggleToolbar}
           onApplyPreset={handleApplyPreset}
