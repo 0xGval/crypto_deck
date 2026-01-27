@@ -19,7 +19,9 @@
     "twitter",
     "dashboard",
     "multi-view",
-    "desktop-app"
+    "desktop-app",
+    "crypto",
+    "cryptocurrency"
   ],
   "main": "src/main/main.js",
   "scripts": {
